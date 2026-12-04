@@ -11,7 +11,7 @@ import SwiftUI
 struct TurismoTotalApp: App {
     var body: some Scene {
         WindowGroup {
-            SpotListView()
+            RaizView()
         }
     }
 }

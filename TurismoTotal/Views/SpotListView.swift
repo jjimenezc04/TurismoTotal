@@ -8,79 +8,102 @@ import SwiftUI
 
 struct SpotListView: View {
 
-    @State private var spots: [Spot] = []
+    @Bindable var viewModel: SpotListViewModel
 
     var body: some View {
+        NavigationSplitView {
+            VStack(spacing: 0) {
+                CategoryFilterBar(viewModel: viewModel)
 
-        NavigationStack {
-
-            List(spots) { spot in
-
-                NavigationLink {
-                    // Pantalla de detalle pendiente
-                    SpotDetailPlaceholder(spot: spot)
-                } label: {
-                    SpotRowView(spot: spot)
+                if viewModel.filteredSpots.isEmpty {
+                    ContentUnavailableView {
+                        Label("Sin resultados", systemImage: "magnifyingglass")
+                    } description: {
+                        Text("No hay lugares turísticos que coincidan con tu búsqueda.")
+                    } actions: {
+                        Button("Limpiar filtros") {
+                            viewModel.resetFilters()
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                } else {
+                    List(viewModel.filteredSpots, selection: $viewModel.selectedSpotID) { spot in
+                        NavigationLink(value: spot.id) {
+                            SpotRowView(spot: spot)
+                        }
+                    }
+                    .listStyle(.insetGrouped)
                 }
             }
-            .listStyle(.insetGrouped)
             .navigationTitle("Turismo España")
+            .searchable(
+                text: $viewModel.searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Buscar monumento, ciudad o etiqueta..."
+            )
             .toolbar {
-                //Numero de lugares
-                ToolbarItem(placement: .topBarTrailing) {
-                    Text("\(spots.count) lugares")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                //About Detail
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
                         AboutDetailView()
                     } label: {
                         Image(systemName: "info.circle")
-                            .font(.title2)
+                    }
+                }
+
+                ToolbarItem(placement: .topBarTrailing) {
+                    Text(viewModel.spotsCountText)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            }
+        } detail: {
+            if let spotID = viewModel.selectedSpotID {
+                SpotDetailView(spotID: spotID, viewModel: viewModel)
+            } else {
+                ContentUnavailableView(
+                    "Selecciona un lugar",
+                    systemImage: "mappin.and.ellipse",
+                    description: Text("Elige un punto de interés de la lista para ver toda su información.")
+                )
+            }
+        }
+    }
+}
+
+struct CategoryFilterBar: View {
+
+    @Bindable var viewModel: SpotListViewModel
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(viewModel.availableCategories, id: \.self) { category in
+                    Button {
+                        viewModel.selectedCategory = category
+                    } label: {
+                        Text(category)
+                            .font(.subheadline)
+                            .fontWeight(viewModel.selectedCategory == category ? .semibold : .regular)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .background(
+                                viewModel.selectedCategory == category
+                                ? Color.blue
+                                : Color(.secondarySystemBackground)
+                            )
+                            .foregroundColor(
+                                viewModel.selectedCategory == category
+                                ? .white
+                                : .primary
+                            )
+                            .clipShape(Capsule())
                     }
                 }
             }
-            .onAppear {
-                loadSpots()
-            }
-        }
-    }
-
-    // Cargar los puntos turísticos
-    private func loadSpots() {
-        if let loadedSpots = JSONLoader.loadSpots() {
-            spots = loadedSpots
+            .padding(.horizontal)
+            .padding(.vertical, 8)
         }
     }
 }
 
-// Vista provisional para la navegación
-struct SpotDetailPlaceholder: View {
-
-    let spot: Spot
-
-    var body: some View {
-        VStack(spacing: 15) {
-            Image(systemName: "mappin.and.ellipse")
-                .font(.system(size: 50))
-                .foregroundColor(.blue)
-
-            Text(spot.title)
-                .font(.largeTitle)
-                .fontWeight(.bold)
-
-            Text(spot.description)
-                .multilineTextAlignment(.center)
-                .padding()
-
-            Text("⭐ \(spot.rating, specifier: "%.1f")")
-                .font(.title2)
-        }
-        .padding()
-        .navigationTitle("Detalles")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
 
