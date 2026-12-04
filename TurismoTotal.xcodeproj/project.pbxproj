@@ -6,6 +6,11 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		AC3CA56C30C30B9C00C9E15F /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = AC3CA56B30C30B9C00C9E15F /* Kingfisher */; };
+		AC3CA56F30C30C0B00C9E15F /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = AC3CA56E30C30C0B00C9E15F /* Lottie */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		AC9F609B30B73B9C0097C576 /* TurismoTotal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TurismoTotal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -22,6 +27,8 @@
 		AC9F609830B73B9C0097C576 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				AC3CA56C30C30B9C00C9E15F /* Kingfisher in Frameworks */,
+				AC3CA56F30C30C0B00C9E15F /* Lottie in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -60,6 +67,10 @@
 				AC9F609D30B73B9C0097C576 /* TurismoTotal */,
 			);
 			name = TurismoTotal;
+			packageProductDependencies = (
+				AC3CA56B30C30B9C00C9E15F /* Kingfisher */,
+				AC3CA56E30C30C0B00C9E15F /* Lottie */,
+			);
 			productName = TurismoTotal;
 			productReference = AC9F609B30B73B9C0097C576 /* TurismoTotal.app */;
 			productType = "com.apple.product-type.application";
@@ -88,6 +99,10 @@
 			);
 			mainGroup = AC9F609230B73B9C0097C576;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AC3CA56A30C30B9C00C9E15F /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				AC3CA56D30C30C0B00C9E15F /* XCRemoteSwiftPackageReference "lottie-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AC9F609C30B73B9C0097C576 /* Products */;
 			projectDirPath = "";
@@ -316,6 +331,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AC3CA56A30C30B9C00C9E15F /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.17.0;
+			};
+		};
+		AC3CA56D30C30C0B00C9E15F /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AC3CA56B30C30B9C00C9E15F /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC3CA56A30C30B9C00C9E15F /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		AC3CA56E30C30C0B00C9E15F /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC3CA56D30C30C0B00C9E15F /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AC9F609330B73B9C0097C576 /* Project object */;
 	validationLevel = 1;

@@ -5,46 +5,34 @@
 //  Created by Usuario invitado on 25/11/2026.
 //
 import SwiftUI
+import Kingfisher
 
 struct SpotRowView: View {
 
     let spot: Spot
 
-    // Icono según la categoría
-    private var categoryIcon: String {
-        switch spot.category.lowercased() {
-        case "monumento":
-            return "building.columns.fill"
-        case "museo":
-            return "building.2.fill"
-        case "parque":
-            return "leaf.fill"
-        case "naturaleza":
-            return "mountain.2.fill"
-        case "cultura":
-            return "theatermasks.fill"
-        case "lugar histórico":
-            return "globe.europe.africa.fill"
-        default:
-            return "mappin.and.ellipse"
-        }
-    }
-
     var body: some View {
-
         HStack(spacing: 15) {
 
-            // Icono de categoría
-            Image(systemName: categoryIcon)
-                .font(.system(size: 28))
-                .foregroundColor(.white)
+            // Miniatura remota con Kingfisher y downsampling
+            KFImage(spot.imageURL)
+                .placeholder {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(Color(.secondarySystemBackground))
+                        ProgressView()
+                    }
+                }
+                .setProcessor(DownsamplingImageProcessor(size: CGSize(width: 180, height: 180)))
+                .cacheOriginalImage()
+                .fade(duration: 0.25)
+                .resizable()
+                .scaledToFill()
                 .frame(width: 60, height: 60)
-                .background(Color.blue.gradient)
-                .cornerRadius(12)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
 
             // Información del lugar
             VStack(alignment: .leading, spacing: 6) {
-
                 HStack {
                     Text(spot.title)
                         .font(.headline)
